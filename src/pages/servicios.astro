@@ -1,0 +1,227 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import CTASection from '../components/CTASection.astro';
+---
+
+<BaseLayout title="Servicios" description="Soluciones integrales para la administración de edificios: atención en línea, mantenimiento profesional y gestión de espacios comunes.">
+  <Nav activePage="Servicios" />
+
+  <main class="pt-20">
+    <!-- Hero Section -->
+    <section class="relative min-h-[400px] sm:h-[600px] lg:h-[819px] flex items-center overflow-hidden bg-primary-container">
+      <div class="absolute inset-0 z-0">
+        <img
+          alt="Arquitectura moderna de vidrio"
+          class="w-full h-full object-cover opacity-30 hero-image"
+          src="https://lh3.googleusercontent.com/aida-public/AB6AXuCC3bOEj_c0xdqpNkkqYx5U16rOUftS8uGUeCm6tv4Tg8C2pWpEnmvTM0VuloGsrwiSFY0-0fRkiXpHMmrOll5QEOtXuzJ1yDHqPChxrrcwZwZVTARDUsv4OZbZqFogS3uQO0nJsf1WisbZFZNQ6hIWK1lVw_IrADp8SAdrh4AXE0lXAKIJgJOU1HQ_XErj762XNKb-HWKidekO3cE5oZUwZeiaTSiiI5-4RU-lebAJ0QTNJ5gzdgtTNstDpykpJ9BgF7rM1dthXy7B"
+        />
+        <div class="absolute inset-0 bg-gradient-to-r from-primary via-primary/80 to-transparent"></div>
+      </div>
+      <div class="relative z-10 px-6 sm:px-10 lg:px-16 w-full max-w-7xl mx-auto py-16 sm:py-0">
+        <div class="max-w-3xl">
+           <span class="font-label text-primary-fixed tracking-[0.2em] uppercase mb-4 sm:mb-6 block text-sm">Nuestra Misión</span>
+           <h1 class="hero-title text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-headline font-extrabold text-white tracking-tighter leading-tight mb-6 sm:mb-8">
+             Nuestros <br /><span class="text-primary-fixed-dim">Servicios</span>
+           </h1>
+           <p class="hero-subtitle text-base sm:text-lg md:text-xl text-on-primary-container font-light leading-relaxed max-w-2xl">
+            Elevamos el estándar de vida a través de una gestión basada en la excelencia operativa
+            y una transparencia radical en cada proceso administrativo.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Grid -->
+    <section class="py-16 sm:py-24 px-6 sm:px-10 lg:px-16 bg-surface">
+      <div class="max-w-7xl mx-auto">
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-10 sm:mb-16 gap-6 sm:gap-8">
+          <div class="max-w-2xl anim-slide-left">
+            <h2 class="text-3xl sm:text-4xl font-headline font-bold text-primary tracking-tight mb-4">Gestión Integral de Activos</h2>
+            <p class="text-on-surface-variant text-base sm:text-lg">
+              Soluciones diseñadas para la preservación del valor patrimonial y la armonía comunitaria.
+            </p>
+          </div>
+          <div class="flex gap-4">
+            <div class="h-1 w-24 bg-primary-fixed-dim"></div>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+          <!-- Atención en Línea -->
+          <div class="anim-fade-up anim-delay-100 md:col-span-7 bg-surface-container-low p-8 sm:p-10 rounded-xl relative group overflow-hidden border border-outline-variant/10">
+            <div class="relative z-10">
+              <span class="material-symbols-outlined text-primary text-4xl mb-4 sm:mb-6">devices</span>
+              <h3 class="text-xl sm:text-2xl font-headline font-bold text-primary mb-4">Atención en Línea</h3>
+              <p class="text-on-surface-variant mb-6 sm:mb-8 max-w-md text-sm sm:text-base">
+                Portal exclusivo para copropietarios con acceso 24/7 a estados de cuenta, reserva de áreas y canales de soporte directo.
+              </p>
+              <ul class="space-y-3">
+                <li class="flex items-center gap-3 text-sm font-medium text-primary">
+                  <span class="material-symbols-outlined text-lg">check_circle</span>
+                  Soporte técnico ininterrumpido
+                </li>
+                <li class="flex items-center gap-3 text-sm font-medium text-primary">
+                  <span class="material-symbols-outlined text-lg">check_circle</span>
+                  Transparencia total en tiempo real
+                </li>
+              </ul>
+            </div>
+            <div class="absolute top-0 right-0 p-8 opacity-10 group-hover:opacity-20 transition-opacity">
+              <span class="material-symbols-outlined text-[80px] sm:text-[120px]">support_agent</span>
+            </div>
+          </div>
+          <!-- Espacios Comunes -->
+          <div class="anim-fade-up anim-delay-200 md:col-span-5 bg-primary-container text-white p-8 sm:p-10 rounded-xl flex flex-col justify-between">
+            <div>
+              <span class="material-symbols-outlined text-primary-fixed-dim text-4xl mb-4 sm:mb-6">deck</span>
+              <h3 class="text-xl sm:text-2xl font-headline font-bold mb-4">Espacios Comunes</h3>
+              <p class="text-on-primary-container text-sm leading-relaxed mb-6">
+                Optimización de áreas verdes, mantenimiento especializado de piscinas y protocolos estrictos de seguridad en salones de eventos.
+              </p>
+            </div>
+            <div class="bg-white/10 p-4 rounded-lg backdrop-blur-sm border border-white/10">
+              <div class="flex justify-between items-center text-xs font-label uppercase tracking-widest text-primary-fixed">
+                <span>Status Operativo</span>
+                <span class="flex items-center gap-2"><span class="w-2 h-2 bg-green-400 rounded-full pulse-dot"></span> 100% Eficiente</span>
+              </div>
+            </div>
+          </div>
+          <!-- Mantenimiento -->
+          <div class="anim-fade-up anim-delay-100 md:col-span-12 bg-surface-container-lowest border border-outline-variant/20 p-8 sm:p-10 rounded-xl flex flex-col md:flex-row gap-8 sm:gap-12 items-center">
+            <div class="flex-1">
+              <span class="material-symbols-outlined text-primary text-4xl mb-4 sm:mb-6">engineering</span>
+              <h3 class="text-2xl sm:text-3xl font-headline font-bold text-primary mb-4">Mantenimiento Profesional</h3>
+              <p class="text-on-surface-variant text-base sm:text-lg mb-6 sm:mb-8">
+                Nuestra metodología se basa en la prevención. Utilizamos certificación de proveedores rigurosa
+                y entregamos informes técnicos detallados mensualmente.
+              </p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
+                <div class="bg-surface-container-low p-4 rounded-lg">
+                  <h4 class="font-bold text-primary text-sm mb-1 uppercase tracking-tighter">Preventivo</h4>
+                  <p class="text-xs text-on-surface-variant">Reducción de costos a largo plazo mediante auditorías constantes.</p>
+                </div>
+                <div class="bg-surface-container-low p-4 rounded-lg">
+                  <h4 class="font-bold text-primary text-sm mb-1 uppercase tracking-tighter">Correctivo</h4>
+                  <p class="text-xs text-on-surface-variant">Respuesta inmediata ante incidencias con proveedores certificados.</p>
+                </div>
+              </div>
+            </div>
+            <div class="w-full md:w-1/3 aspect-video md:aspect-square rounded-xl overflow-hidden bg-slate-200">
+              <img
+                alt="Técnico realizando mantenimiento profesional"
+                class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuBFIu-GVjROONhwjMp8aAuz6fBNynjOVzISI4XcL0jqy_EmUcpxFbyiDlKKY3xLlnv-e7MMsZs5nx0MwoHG2EwCRxtj4UUueD-z6_kaxDtAuLHWqNsGFM4S8gqiSA0OlC5-t3Q5aJcK9Uji8bQuDl4Np657CBmwvMY8s7FIYr2gNWRsLOyk_tE0lr8kSwlgV1nhcDKiJmns3pqzBNQ67R_rmzp4PPM5WxSsbWZB0zdoJaXhkjaThadYl-aYIQhINkmrtW6H40m4GeZH"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Process Section -->
+    <section class="py-16 sm:py-24 px-6 sm:px-10 lg:px-16 bg-surface-container-low">
+      <div class="max-w-7xl mx-auto">
+        <div class="text-center mb-12 sm:mb-20 anim-fade-up">
+          <span class="font-label text-primary tracking-[0.3em] uppercase mb-4 block">Metodología PMJ</span>
+          <h2 class="text-3xl sm:text-4xl font-headline font-extrabold text-primary tracking-tight">Cómo Trabajamos</h2>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-8 sm:gap-12 relative">
+          <div class="relative anim-fade-up anim-delay-100 bg-white p-8 sm:p-10 rounded-xl shadow-sm border border-outline-variant/10">
+            <div class="absolute -top-6 left-8 sm:left-10 w-12 h-12 signature-gradient rounded-full flex items-center justify-center text-white font-bold text-xl">1</div>
+            <h3 class="text-xl font-headline font-bold text-primary mt-4 mb-4">Diagnóstico</h3>
+            <p class="text-on-surface-variant text-sm leading-relaxed">
+              Realizamos una auditoría exhaustiva de la situación legal, financiera y técnica actual del edificio.
+            </p>
+          </div>
+          <div class="relative anim-fade-up anim-delay-200 bg-white p-8 sm:p-10 rounded-xl shadow-sm border border-outline-variant/10">
+            <div class="absolute -top-6 left-8 sm:left-10 w-12 h-12 signature-gradient rounded-full flex items-center justify-center text-white font-bold text-xl">2</div>
+            <h3 class="text-xl font-headline font-bold text-primary mt-4 mb-4">Planificación</h3>
+            <p class="text-on-surface-variant text-sm leading-relaxed">
+              Diseñamos una hoja de ruta personalizada priorizando la seguridad y la optimización de recursos.
+            </p>
+          </div>
+          <div class="relative anim-fade-up anim-delay-300 bg-white p-8 sm:p-10 rounded-xl shadow-sm border border-outline-variant/10">
+            <div class="absolute -top-6 left-8 sm:left-10 w-12 h-12 signature-gradient rounded-full flex items-center justify-center text-white font-bold text-xl">3</div>
+            <h3 class="text-xl font-headline font-bold text-primary mt-4 mb-4">Ejecución</h3>
+            <p class="text-on-surface-variant text-sm leading-relaxed">
+              Implementación de procesos con transparencia radical y reportes constantes a la comunidad.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Technology & Transparency -->
+    <section class="py-16 sm:py-24 px-6 sm:px-10 lg:px-16 bg-surface overflow-hidden">
+      <div class="max-w-7xl mx-auto flex flex-col md:flex-row gap-12 sm:gap-16 items-center">
+        <div class="flex-1 order-2 md:order-1 anim-slide-left">
+          <div class="grid grid-cols-2 gap-4">
+            <div class="space-y-4">
+              <div class="bg-secondary-container p-6 sm:p-8 rounded-2xl h-48 sm:h-64 flex flex-col justify-end">
+                <span class="material-symbols-outlined text-primary text-3xl mb-4">shield_with_heart</span>
+                <p class="font-bold text-primary leading-tight text-sm sm:text-base">Seguridad Patrimonial</p>
+              </div>
+              <div class="bg-primary-fixed p-6 sm:p-8 rounded-2xl h-36 sm:h-48 flex flex-col justify-end">
+                <span class="material-symbols-outlined text-primary text-3xl mb-4">speed</span>
+                <p class="font-bold text-primary leading-tight text-sm sm:text-base">Respuesta Rápida</p>
+              </div>
+            </div>
+            <div class="space-y-4 pt-8">
+              <div class="bg-surface-container-highest p-6 sm:p-8 rounded-2xl h-36 sm:h-48 flex flex-col justify-end">
+                <span class="material-symbols-outlined text-primary text-3xl mb-4">account_balance_wallet</span>
+                <p class="font-bold text-primary leading-tight text-sm sm:text-base">Cero Deuda</p>
+              </div>
+              <div class="bg-white border border-outline-variant/30 p-6 sm:p-8 rounded-2xl h-48 sm:h-64 flex flex-col justify-end">
+                <span class="material-symbols-outlined text-primary text-3xl mb-4">query_stats</span>
+                <p class="font-bold text-primary leading-tight text-sm sm:text-base">Data Intelligence</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="flex-1 order-1 md:order-2 anim-slide-right">
+          <span class="font-label text-primary tracking-[0.2em] uppercase mb-4 sm:mb-6 block">Valores Agregados</span>
+          <h2 class="text-3xl sm:text-4xl md:text-5xl font-headline font-extrabold text-primary tracking-tight leading-tight mb-6 sm:mb-8">
+            Tecnología aplicada a la transparencia
+          </h2>
+          <p class="text-on-surface-variant text-base sm:text-lg leading-relaxed mb-8 sm:mb-10">
+            No solo administramos edificios; transformamos la experiencia de vivir en comunidad.
+            Nuestra plataforma permite una trazabilidad total de cada peso invertido,
+            con acceso directo a facturas, contratos y comprobantes.
+          </p>
+          <div class="space-y-6">
+            <div class="flex gap-4">
+              <div class="flex-shrink-0 w-12 h-12 rounded-full bg-primary/5 flex items-center justify-center">
+                <span class="material-symbols-outlined text-primary">verified_user</span>
+              </div>
+              <div>
+                <h4 class="font-bold text-primary">Certificación Continua</h4>
+                <p class="text-sm text-on-surface-variant">Proveedores evaluados bajo estándares internacionales de calidad.</p>
+              </div>
+            </div>
+            <div class="flex gap-4">
+              <div class="flex-shrink-0 w-12 h-12 rounded-full bg-primary/5 flex items-center justify-center">
+                <span class="material-symbols-outlined text-primary">cloud_sync</span>
+              </div>
+              <div>
+                <h4 class="font-bold text-primary">Nube de Documentación</h4>
+                <p class="text-sm text-on-surface-variant">Acceso histórico a actas de asamblea y documentos legales.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <CTASection
+      title="Solicita una auditoría gratuita para tu edificio"
+      subtitle="Descubre cómo nuestra gestión profesional puede mejorar la plusvalía de tu propiedad y reducir los gastos comunes innecesarios."
+      primaryLabel="Pedir Cotización"
+      primaryHref="/contacto"
+      secondaryLabel="Ver Nosotros"
+      secondaryHref="/nosotros"
+    />
+  </main>
+
+  <Footer />
+</BaseLayout>

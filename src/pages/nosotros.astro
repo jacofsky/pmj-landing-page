@@ -1,0 +1,214 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import CTASection from '../components/CTASection.astro';
+---
+
+<BaseLayout title="Nosotros" description="Más de una década transformando la gestión inmobiliaria mediante honestidad radical y eficiencia tecnológica.">
+  <Nav activePage="Nosotros" />
+
+  <main class="pt-20">
+    <!-- Hero Section -->
+    <section class="relative min-h-[400px] sm:h-[600px] lg:h-[819px] flex items-center overflow-hidden">
+      <div class="absolute inset-0 z-0">
+        <img
+          class="w-full h-full object-cover"
+          alt="Lobby moderno y elegante de edificio con mármol"
+          src="https://lh3.googleusercontent.com/aida-public/AB6AXuDJXAFqgSKKu-98f1nNOo2smnv7Z38ZzozueRxfMu6s4tPthugq1UX0rJ20kZe5oFh1p0xG-D3xX3vgYmYubw3cCwfuOt_TpkKRrq2wJNdClY2VPyzVwEzeN45y_nAaZCED3X67RttL4eSaiXNFfOvb1bSMGgn7PKjh5K4Rj1KcRiGKbWviq65TJaeKjmLKAMlVLVKshrz2u_IsNMRVOtLaOSxPS1RRqH_U9Xqds5x2Ptw2spOjWIQQqb6VuiXcMHE_JTd5zibpcHGs"
+        />
+        <div class="absolute inset-0 bg-primary/40 backdrop-blur-[2px]"></div>
+      </div>
+      <div class="relative z-10 max-w-7xl mx-auto px-6 sm:px-10 lg:px-20 w-full py-16 sm:py-0">
+        <div class="max-w-3xl">
+          <h1 class="hero-title text-white font-headline font-extrabold text-4xl sm:text-5xl lg:text-7xl tracking-tighter mb-6 sm:mb-8 leading-[1.1]">
+            Nuestra Trayectoria
+          </h1>
+          <p class="hero-subtitle text-white/90 text-base sm:text-xl font-light leading-relaxed mb-8 sm:mb-12 max-w-2xl border-l-4 border-white/30 pl-6 sm:pl-8">
+            Desde nuestra fundación, nos hemos dedicado a redefinir la administración de edificios bajo pilares
+            de excelencia innegociable y una transparencia que construye legados.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Historia y Misión -->
+    <section class="py-20 sm:py-32 bg-surface">
+      <div class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-20 grid grid-cols-1 md:grid-cols-12 gap-10 sm:gap-16 items-center">
+        <div class="md:col-span-7 anim-slide-left">
+          <span class="font-label text-xs uppercase tracking-[0.2em] text-on-surface-variant mb-4 sm:mb-6 block">Nuestra Esencia</span>
+          <h2 class="font-headline text-3xl sm:text-4xl lg:text-5xl font-bold text-primary mb-6 sm:mb-10 tracking-tight leading-tight">
+            Transformando la gestión inmobiliaria mediante honestidad radical.
+          </h2>
+          <div class="space-y-6 text-on-surface-variant font-light text-base sm:text-lg leading-relaxed">
+            <p>
+              La historia de PMJ comenzó con una observación simple pero poderosa: la administración de edificios
+              carecía de una conexión humana y de procesos claros. Lo que inició como una pequeña firma local
+              ha evolucionado en un referente de eficiencia técnica.
+            </p>
+            <p>
+              Nuestra misión no es solo mantener estructuras, sino elevar la calidad de vida de quienes las habitan.
+              Implementamos tecnología de vanguardia para que cada centavo sea rastreable y cada decisión sea
+              fundamentada en datos, eliminando la opacidad que históricamente ha plagado este sector.
+            </p>
+          </div>
+        </div>
+        <div class="md:col-span-5 anim-slide-right">
+          <div class="aspect-[4/5] bg-surface-container-highest rounded-xl overflow-hidden shadow-2xl relative">
+            <img
+              class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700"
+              alt="Edificio moderno de cristal reflejando el cielo"
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuDgtoI7toN-BdePIVw7U_-lv4xC5tcmXtXJTze6ABxaizaNJc6mAtMrlfPCz7KHp0Ndd38wnrTGoeyXHGLBAjJPb-egfoYf-pIqMNrBvryFvCxm1Wvl1lXCnTmCXcU6lOtp9RgImvAcFgf_t9WWSljFiY0yPh4X1u92zsA8_IxE5GpQaybJ7icOsvXesoXeoZ10IErxSwNTPV2Xy3wSfUNybA4m1tR4QsqnPajQ_EVHJmjF7_FNtCIAP8WEVXUY0zx_D0TpLrAZ6mTS"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Valores -->
+    <section class="py-20 sm:py-32 bg-surface-container-low">
+      <div class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-20">
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 sm:mb-20 gap-6 sm:gap-8">
+          <div class="max-w-xl anim-slide-left">
+            <h2 class="font-headline text-3xl sm:text-4xl font-bold text-primary tracking-tight mb-4">
+              Valores que Sostienen Cada Piso
+            </h2>
+            <p class="text-on-surface-variant font-light">
+              Nuestra ética no es un folleto, es la estructura misma de nuestra operación diaria.
+            </p>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="anim-fade-up anim-delay-100 bg-surface-container-lowest p-8 sm:p-10 rounded-xl group hover:shadow-xl transition-all duration-500 border border-outline-variant/10">
+            <div class="w-12 h-12 flex items-center justify-center rounded-full bg-secondary-container text-primary mb-6 sm:mb-8 group-hover:scale-110 transition-transform">
+              <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1">account_balance_wallet</span>
+            </div>
+            <h3 class="font-headline text-xl font-bold text-primary mb-4">Transparencia</h3>
+            <p class="text-on-surface-variant text-sm leading-relaxed">
+              Cuentas claras y reportes en tiempo real. Eliminamos las sorpresas financieras.
+            </p>
+          </div>
+          <div class="anim-fade-up anim-delay-200 bg-surface-container-lowest p-8 sm:p-10 rounded-xl group hover:shadow-xl transition-all duration-500 border border-outline-variant/10">
+            <div class="w-12 h-12 flex items-center justify-center rounded-full bg-secondary-container text-primary mb-6 sm:mb-8 group-hover:scale-110 transition-transform">
+              <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1">verified</span>
+            </div>
+            <h3 class="font-headline text-xl font-bold text-primary mb-4">Profesionalismo</h3>
+            <p class="text-on-surface-variant text-sm leading-relaxed">
+              Un equipo experto certificado en normativas vigentes y gestión técnica.
+            </p>
+          </div>
+          <div class="anim-fade-up anim-delay-300 bg-surface-container-lowest p-8 sm:p-10 rounded-xl group hover:shadow-xl transition-all duration-500 border border-outline-variant/10">
+            <div class="w-12 h-12 flex items-center justify-center rounded-full bg-secondary-container text-primary mb-6 sm:mb-8 group-hover:scale-110 transition-transform">
+              <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1">diversity_3</span>
+            </div>
+            <h3 class="font-headline text-xl font-bold text-primary mb-4">Cercanía</h3>
+            <p class="text-on-surface-variant text-sm leading-relaxed">
+              Atención humana y personalizada. Entendemos que administramos hogares.
+            </p>
+          </div>
+          <div class="anim-fade-up anim-delay-400 bg-surface-container-lowest p-8 sm:p-10 rounded-xl group hover:shadow-xl transition-all duration-500 border border-outline-variant/10">
+            <div class="w-12 h-12 flex items-center justify-center rounded-full bg-secondary-container text-primary mb-6 sm:mb-8 group-hover:scale-110 transition-transform">
+              <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1">rocket_launch</span>
+            </div>
+            <h3 class="font-headline text-xl font-bold text-primary mb-4">Innovación</h3>
+            <p class="text-on-surface-variant text-sm leading-relaxed">
+              Soluciones digitales que simplifican la vida de los copropietarios.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cifras Banner -->
+    <section class="py-16 sm:py-24 signature-gradient">
+      <div class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-20">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-8 sm:gap-12 text-center">
+          <div class="space-y-2 anim-fade-up anim-delay-100">
+            <span class="block text-white font-headline text-5xl sm:text-6xl font-extrabold tracking-tighter" data-counter="50" data-counter-prefix="+">+50</span>
+            <span class="block text-primary-fixed-dim font-label text-xs uppercase tracking-widest">Edificios Administrados</span>
+          </div>
+          <div class="space-y-2 anim-fade-up anim-delay-200">
+            <span class="block text-white font-headline text-5xl sm:text-6xl font-extrabold tracking-tighter" data-counter="10" data-counter-prefix="+">+10</span>
+            <span class="block text-primary-fixed-dim font-label text-xs uppercase tracking-widest">Años de Experiencia</span>
+          </div>
+          <div class="space-y-2 anim-fade-up anim-delay-300">
+            <span class="block text-white font-headline text-5xl sm:text-6xl font-extrabold tracking-tighter" data-counter="98" data-counter-suffix="%">98%</span>
+            <span class="block text-primary-fixed-dim font-label text-xs uppercase tracking-widest">Retención de Clientes</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Equipo -->
+    <section class="py-20 sm:py-32 bg-surface">
+      <div class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-20">
+        <h2 class="font-headline text-3xl sm:text-4xl font-bold text-primary tracking-tight mb-12 sm:mb-20 anim-slide-left">Liderazgo con Visión</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10 sm:gap-16">
+          <div class="group anim-fade-up anim-delay-100">
+            <div class="aspect-square bg-surface-container-high rounded-xl mb-6 sm:mb-8 overflow-hidden grayscale group-hover:grayscale-0 transition-all duration-500">
+              <img
+                class="w-full h-full object-cover"
+                alt="Ricardo Martínez, Director General"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuBPfT4I-xvZiCxEjRjcYOxoIEQFdOORxpfIKOtiXf7AKsEI21Sn8z7BVnTq0YWIt42Q-8fu0LKWODkBXRZi-kWad_ROtE6pKiLnLhT8nbz5BGTUxwUmYDvn3pegGLuKf4L5uEjp2msGNU-53LUcMowi4guYfo0Bz4uRAKvYFzidbwCNTqCsyOzbQR3egoqbNSViRdsmTLaIkTj_m0PNceQTa1e2r7zpvbsMQdVovC0caaQrG5autfwRuP44Tk-Bc5IqG4JUy63QITR1"
+              />
+            </div>
+            <h4 class="font-headline text-xl sm:text-2xl font-bold text-primary mb-2">Ricardo Martínez</h4>
+            <p class="font-label text-xs text-on-surface-variant uppercase tracking-widest mb-4">Director General & Fundador</p>
+            <p class="text-on-surface-variant text-sm font-light leading-relaxed">
+              Más de 20 años liderando proyectos de gestión inmobiliaria y auditoría financiera.
+            </p>
+          </div>
+          <div class="group anim-fade-up anim-delay-200">
+            <div class="aspect-square bg-surface-container-high rounded-xl mb-6 sm:mb-8 overflow-hidden grayscale group-hover:grayscale-0 transition-all duration-500">
+              <img
+                class="w-full h-full object-cover"
+                alt="Elena Torres, Jefe de Operaciones"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuCuLFShKDsjEphNIiVFH4WLvEnuqT-X0RQeMYXUsi51A-b5s8HEqOaSPBzKhxtz7n2FUSmxaNKU421aHVXEfIWImJD_XLt-r3RCimV4pu1f76h9zfatL8ACrgd1Decl2P64UH91lo4M1bO1JYgIOrjsUelz43gzsNfjfwDuMmFhBT5sDaiHTSjTOD4CNDlioXsCpAZUomdIp0TXWa2UMQO_8HvROfkspAKvRd2sd3kwyfACgSnyRGPEGsMiyORfwd8Twie05VnTkhil"
+              />
+            </div>
+            <h4 class="font-headline text-xl sm:text-2xl font-bold text-primary mb-2">Elena Torres</h4>
+            <p class="font-label text-xs text-on-surface-variant uppercase tracking-widest mb-4">Jefe de Operaciones</p>
+            <p class="text-on-surface-variant text-sm font-light leading-relaxed">
+              Especialista en optimización de mantenimiento preventivo y relaciones comunitarias.
+            </p>
+          </div>
+          <div class="group anim-fade-up anim-delay-300 sm:col-span-2 lg:col-span-1">
+            <div class="aspect-square bg-surface-container-high rounded-xl mb-6 sm:mb-8 overflow-hidden grayscale group-hover:grayscale-0 transition-all duration-500">
+              <img
+                class="w-full h-full object-cover"
+                alt="Javier Soto, Director de Innovación"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuDcqSHTo_CuLd2PILW_2D_bUQc2wOSBx5jQF7yB3bBET72vRo5t9PZtaZWvENxB2m30vGo4_tGqeeB_mJHyhV3VSN5p_CJ0Bywfja_0aI2l89yrraMwhohmRF9ClRMH5xLIGvGEcEaf94bkPhOWkwjDNwhn27cXhbKOaf0LJ507yWbf9o2Vw1BCSxenSfUbAQkYwm80CIyR0NJeg3MHoVRjSXax20gwQ4J7GkDax1escGA3jTWVf8g6LZg8QvHuXSQgnadJi-gQSpch"
+              />
+            </div>
+            <h4 class="font-headline text-xl sm:text-2xl font-bold text-primary mb-2">Javier Soto</h4>
+            <p class="font-label text-xs text-on-surface-variant uppercase tracking-widest mb-4">Director de Innovación</p>
+            <p class="text-on-surface-variant text-sm font-light leading-relaxed">
+              Responsable de la integración de plataformas digitales y transparencia bancaria.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Final -->
+    <section class="py-20 sm:py-32 px-6 sm:px-10 lg:px-20">
+      <div class="max-w-7xl mx-auto bg-primary rounded-3xl p-10 sm:p-20 text-center relative overflow-hidden group">
+        <div class="absolute inset-0 bg-white/5 opacity-0 group-hover:opacity-100 transition-opacity duration-700"></div>
+        <h2 class="font-headline text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white mb-6 sm:mb-8 tracking-tighter">
+          Únete a las comunidades que ya confían en nosotros
+        </h2>
+        <p class="text-primary-fixed-dim text-base sm:text-lg mb-8 sm:mb-12 max-w-2xl mx-auto">
+          Solicita una auditoría gratuita y descubre cómo podemos transformar la administración de tu edificio.
+        </p>
+        <a
+          href="/contacto"
+          class="btn-shimmer inline-block bg-white text-primary px-8 sm:px-10 py-4 rounded-md font-bold text-sm uppercase tracking-widest hover:bg-primary-fixed-dim transition-colors"
+        >
+          Contactar Ahora
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</BaseLayout>

@@ -1,0 +1,124 @@
+---
+import { ViewTransitions } from 'astro:transitions';
+
+export interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description = 'Administración de edificios con total transparencia. Gestión eficiente que garantiza la plusvalía de tu propiedad y la armonía de tu comunidad.' } = Astro.props;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <title>{title} | PMJ</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/animations.css" />
+    <ViewTransitions />
+    <style is:global>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 200, 'GRAD' 0, 'opsz' 24;
+        font-size: 24px;
+      }
+      .signature-gradient {
+        background: linear-gradient(135deg, #041534 0%, #1b2a4a 100%);
+      }
+      .text-editorial {
+        line-height: 1.8;
+      }
+      .ghost-border {
+        outline: 1px solid rgba(197, 198, 207, 0.2);
+      }
+      .whatsapp-green {
+        background-color: #25d366;
+      }
+    </style>
+  </head>
+  <body class="bg-surface text-on-surface font-body antialiased">
+    <slot />
+    <script>
+      // Importar y ejecutar el observer en cada carga de página (incluyendo View Transitions SPA)
+      function initScrollObserver() {
+        const animSelector = [
+          '.anim-fade-up',
+          '.anim-fade-in',
+          '.anim-slide-left',
+          '.anim-slide-right',
+          '.anim-scale-in',
+        ].join(', ');
+
+        const animObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                animObserver.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+        );
+
+        document.querySelectorAll(animSelector).forEach((el) => {
+          if (!el.classList.contains('visible')) {
+            animObserver.observe(el);
+          }
+        });
+
+        // ─── Counter animation ───────────────────────────────
+        function animateCounter(el: Element) {
+          const rawTarget = el.getAttribute('data-counter') || '0';
+          const suffix = el.getAttribute('data-counter-suffix') || '';
+          const prefix = el.getAttribute('data-counter-prefix') || '';
+          const target = parseFloat(rawTarget);
+          const duration = 1800;
+          const start = performance.now();
+
+          function update(now: number) {
+            const elapsed = now - start;
+            const progress = Math.min(elapsed / duration, 1);
+            const eased = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
+            const current = Math.round(eased * target);
+            el.textContent = prefix + current + suffix;
+            if (progress < 1) requestAnimationFrame(update);
+            else el.textContent = prefix + rawTarget + suffix;
+          }
+
+          el.classList.add('counter-animated');
+          requestAnimationFrame(update);
+        }
+
+        const counterObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                animateCounter(entry.target);
+                counterObserver.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.5 }
+        );
+
+        document.querySelectorAll('[data-counter]').forEach((el) => {
+          el.classList.remove('counter-animated');
+          counterObserver.observe(el);
+        });
+      }
+
+      // Se ejecuta en carga inicial y tras cada navegación SPA
+      document.addEventListener('astro:page-load', initScrollObserver);
+    </script>
+  </body>
+</html>

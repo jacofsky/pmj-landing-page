@@ -1,0 +1,271 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import BlogCard from '../components/BlogCard.astro';
+import { getCollection } from 'astro:content';
+import type { CollectionEntry } from 'astro:content';
+
+export interface Props {
+  post: CollectionEntry<'blog'>;
+}
+
+const { post } = Astro.props;
+const { title, date, category, author, image, imageAlt } = post.data;
+
+// Format date to Spanish locale
+const formattedDate = new Date(date).toLocaleDateString('es-AR', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+});
+
+// Get 3 related posts (same category first, then others), excluding current
+const allPosts = await getCollection('blog');
+const related = allPosts
+  .filter((p) => p.slug !== post.slug)
+  .sort((a, b) => {
+    // Same category first
+    const aCat = a.data.category === category ? 1 : 0;
+    const bCat = b.data.category === category ? 1 : 0;
+    if (bCat !== aCat) return bCat - aCat;
+    // Then by date desc
+    return new Date(b.data.date).getTime() - new Date(a.data.date).getTime();
+  })
+  .slice(0, 3);
+---
+
+<BaseLayout title={title} description={post.data.excerpt}>
+  <Nav activePage="Blog" />
+  <main class="pt-24">
+
+    <!-- Hero Section -->
+    <header class="relative w-full min-h-[320px] sm:h-[500px] lg:h-[600px] flex items-end pb-10 sm:pb-16 overflow-hidden">
+      <div class="absolute inset-0 z-0">
+        <img
+          src={image}
+          alt={imageAlt}
+          class="w-full h-full object-cover"
+        />
+        <div class="absolute inset-0 bg-gradient-to-t from-primary/90 via-primary/30 to-transparent"></div>
+      </div>
+      <div class="relative z-10 max-w-7xl mx-auto px-6 sm:px-10 lg:px-16 w-full">
+        <div class="max-w-3xl">
+          <div class="flex items-center gap-4 mb-4 sm:mb-6">
+            <span class="bg-secondary-container text-on-secondary-container px-4 py-1 rounded-full text-xs font-label uppercase tracking-widest font-bold">
+              {category}
+            </span>
+            <span class="text-white/70 text-sm font-label">{formattedDate}</span>
+          </div>
+          <h1 class="text-white font-headline font-extrabold text-3xl sm:text-5xl md:text-6xl tracking-tight leading-[1.1] mb-4 sm:mb-6">
+            {title}
+          </h1>
+          <div class="flex items-center gap-3 text-white/80 font-medium">
+            <div class="w-10 h-10 rounded-full bg-primary/40 flex items-center justify-center flex-shrink-0">
+              <span class="material-symbols-outlined text-white text-lg">person</span>
+            </div>
+            <span class="text-sm sm:text-base">{author}</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Article Content + Sidebar -->
+    <section class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-16 py-12 sm:py-20 grid grid-cols-12 gap-8 sm:gap-16">
+
+      <!-- Sidebar -->
+      <aside class="col-span-12 lg:col-span-3 order-2 lg:order-1 anim-slide-left">
+        <div class="lg:sticky lg:top-32 space-y-8 sm:space-y-12">
+
+          <!-- Share buttons -->
+          <div>
+            <h4 class="font-label text-xs uppercase tracking-[0.2em] text-outline mb-4 sm:mb-6">Compartir</h4>
+            <div class="flex lg:flex-col gap-4">
+              <button
+                id="btn-share"
+                class="w-12 h-12 rounded-xl bg-surface-container-low text-primary flex items-center justify-center hover:bg-primary hover:text-on-primary transition-all duration-300"
+                aria-label="Compartir"
+              >
+                <span class="material-symbols-outlined">share</span>
+              </button>
+              <button
+                id="btn-copy"
+                class="w-12 h-12 rounded-xl bg-surface-container-low text-primary flex items-center justify-center hover:bg-primary hover:text-on-primary transition-all duration-300"
+                aria-label="Copiar enlace"
+              >
+                <span class="material-symbols-outlined">link</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Back to blog -->
+          <div>
+            <a
+              href="/blog"
+              class="inline-flex items-center gap-2 text-sm text-on-surface-variant hover:text-primary transition-colors font-semibold"
+            >
+              <span class="material-symbols-outlined text-base">arrow_back</span>
+              Volver al blog
+            </a>
+          </div>
+
+          <!-- Newsletter CTA -->
+          <div class="bg-surface-container-highest p-6 sm:p-8 rounded-xl border-l-4 border-primary">
+            <h3 class="font-headline font-bold text-xl mb-4 text-primary leading-tight">
+              Suscribite a Insights
+            </h3>
+            <p class="text-sm text-on-surface-variant mb-6 font-medium">
+              Recibí las mejores prácticas de administración directo en tu correo.
+            </p>
+            <form class="space-y-4">
+              <input
+                class="w-full bg-transparent border-b-2 border-outline/30 focus:border-primary focus:outline-none transition-colors py-2 text-sm"
+                placeholder="Tu correo electrónico"
+                type="email"
+              />
+              <button
+                class="w-full signature-gradient text-on-primary py-3 rounded-md text-sm font-bold tracking-tight active:scale-95 transition-transform"
+                type="submit"
+              >
+                Suscribirme
+              </button>
+            </form>
+          </div>
+
+        </div>
+      </aside>
+
+      <!-- Article Body -->
+      <article class="col-span-12 lg:col-span-9 order-1 lg:order-2 anim-slide-right">
+        <div class="max-w-full lg:max-w-[800px] prose-blog">
+          <slot />
+        </div>
+      </article>
+
+    </section>
+
+    <!-- Related Articles -->
+    {related.length > 0 && (
+      <section class="bg-surface-container-low py-16 sm:py-24">
+        <div class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-16">
+          <div class="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-4 sm:gap-0 mb-8 sm:mb-12 anim-fade-up">
+            <div>
+              <h4 class="font-label text-xs uppercase tracking-[0.2em] text-outline mb-4">Sigue leyendo</h4>
+              <h2 class="font-headline font-bold text-3xl sm:text-4xl text-primary">Artículos Relacionados</h2>
+            </div>
+            <a
+              href="/blog"
+              class="text-primary font-bold flex items-center gap-2 hover:underline underline-offset-8 text-sm sm:text-base"
+            >
+              Ver todo el blog
+              <span class="material-symbols-outlined">open_in_new</span>
+            </a>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+            {related.map((relPost, i) => (
+              <div class={`anim-fade-up anim-delay-${(i + 1) * 100}`}>
+                <BlogCard
+                  category={relPost.data.category}
+                  date={new Date(relPost.data.date).toLocaleDateString('es-AR', { day: 'numeric', month: 'short', year: 'numeric' }).toUpperCase()}
+                  title={relPost.data.title}
+                  excerpt={relPost.data.excerpt}
+                  image={relPost.data.image}
+                  imageAlt={relPost.data.imageAlt}
+                  href={`/blog/${relPost.slug}`}
+                />
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
+
+  </main>
+  <Footer />
+</BaseLayout>
+
+<style is:global>
+  /* Prose styles for Markdown content */
+  .prose-blog h2 {
+    @apply font-headline font-bold text-2xl sm:text-3xl mb-4 sm:mb-6 text-primary tracking-tight mt-12 first:mt-0;
+  }
+  .prose-blog h3 {
+    @apply font-headline font-semibold text-xl mb-3 text-primary mt-8;
+  }
+  .prose-blog h4 {
+    @apply font-headline font-semibold text-base mb-2 text-on-surface mt-6;
+  }
+  .prose-blog p {
+    @apply text-on-surface-variant leading-relaxed mb-6 text-sm sm:text-base;
+  }
+  .prose-blog ul {
+    @apply list-disc list-outside pl-5 mb-6 space-y-2 text-on-surface-variant text-sm sm:text-base;
+  }
+  .prose-blog ol {
+    @apply list-decimal list-outside pl-5 mb-6 space-y-2 text-on-surface-variant text-sm sm:text-base;
+  }
+  .prose-blog li {
+    @apply leading-relaxed;
+  }
+  .prose-blog strong {
+    @apply font-bold text-on-surface;
+  }
+  .prose-blog em {
+    @apply italic text-on-surface-variant;
+  }
+  .prose-blog blockquote {
+    @apply border-l-4 border-primary pl-6 py-4 bg-surface-container-low rounded-r-xl my-8 text-on-surface-variant italic;
+  }
+  .prose-blog blockquote strong {
+    @apply not-italic text-primary;
+  }
+  .prose-blog a {
+    @apply text-primary font-semibold underline underline-offset-4 hover:opacity-75 transition-opacity;
+  }
+  .prose-blog img {
+    @apply w-full rounded-xl my-8 object-cover;
+  }
+  .prose-blog hr {
+    @apply border-outline/20 my-12;
+  }
+  .prose-blog table {
+    @apply w-full text-sm border-collapse mb-8;
+  }
+  .prose-blog th {
+    @apply bg-surface-container-low text-primary font-bold px-4 py-3 text-left border border-outline/20;
+  }
+  .prose-blog td {
+    @apply px-4 py-3 border border-outline/20 text-on-surface-variant;
+  }
+  .prose-blog tr:nth-child(even) td {
+    @apply bg-surface-container-lowest;
+  }
+  /* Lead paragraph */
+  .prose-blog > p:first-of-type {
+    @apply text-base sm:text-xl text-on-surface-variant font-medium mb-8 sm:mb-12;
+  }
+</style>
+
+<script>
+  document.getElementById('btn-copy')?.addEventListener('click', () => {
+    navigator.clipboard.writeText(window.location.href).then(() => {
+      const btn = document.getElementById('btn-copy');
+      if (btn) {
+        const icon = btn.querySelector('.material-symbols-outlined');
+        if (icon) icon.textContent = 'check';
+        setTimeout(() => { if (icon) icon.textContent = 'link'; }, 2000);
+      }
+    });
+  });
+
+  document.getElementById('btn-share')?.addEventListener('click', () => {
+    if (navigator.share) {
+      navigator.share({
+        title: document.title,
+        url: window.location.href,
+      });
+    } else {
+      navigator.clipboard.writeText(window.location.href);
+    }
+  });
+</script>

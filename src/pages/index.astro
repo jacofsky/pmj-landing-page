@@ -1,0 +1,318 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import ContactForm from '../components/ContactForm.astro';
+---
+
+<BaseLayout title="Inicio" description="Administramos tu edificio con total transparencia. Gestión eficiente que garantiza la plusvalía de tu propiedad y la armonía de tu comunidad.">
+  <Nav activePage="Inicio" />
+
+  <!-- Hero Section -->
+  <section class="relative min-h-screen flex items-center pt-20 px-6 sm:px-10 lg:px-20 overflow-hidden">
+    <div class="absolute inset-0 z-0">
+      <img
+        alt="Moderno edificio de cristal con cielo azul"
+        class="w-full h-full object-cover opacity-10 hero-image"
+        src="https://lh3.googleusercontent.com/aida-public/AB6AXuBfrW_3Z6z0BC-w768HyXTtsBqe5LGaEQJHfNiQ6qyOY-AaosLLoWyTUi-3Jm9DXGAfd_kRE01qtTItIb6eDiRHzziMHD9wY-XpuzF5nn58TWiGkaX9a83cQVsNmaxEqbGIOZakiTSE9NwzlSm-OpcuE7p7wWdTPkofwMDxgtqXo58ICRvLbXpm0TnVuiTE-JXsjp-E6DSdps4UFAIo0FWW8PvmnZJhvlM5QOfIuL-LEd6ziArDVnGfr2DLHEcnQ4NZmO4omGr_6tCU"
+      />
+      <div class="absolute inset-0 bg-gradient-to-r from-surface via-surface/95 to-transparent"></div>
+    </div>
+    <div class="relative z-10 max-w-4xl w-full">
+      <h1 class="hero-title font-headline text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold text-primary leading-tight tracking-tight mb-6 sm:mb-8">
+        Administramos tu edificio con
+        <span class="text-on-primary-container">total transparencia</span>.
+      </h1>
+      <p class="hero-subtitle text-base sm:text-lg md:text-xl text-on-surface-variant max-w-2xl mb-8 sm:mb-12 font-light leading-relaxed">
+        Elevamos los estándares de gestión inmobiliaria a través de procesos
+        digitales, atención personalizada y una estructura de costos sin sorpresas.
+      </p>
+      <div class="hero-cta flex flex-col sm:flex-row gap-4">
+        <a
+          href="/contacto"
+          class="btn-shimmer signature-gradient text-on-primary px-8 py-4 rounded-xl font-semibold shadow-lg hover:opacity-90 transition-all text-center"
+        >
+          Solicitar cotización
+        </a>
+        <a
+          href="/servicios"
+          class="border border-primary/40 text-primary px-8 py-4 rounded-xl font-semibold hover:bg-primary/5 transition-all text-center"
+        >
+          Conoce más
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section class="py-20 sm:py-32 px-6 sm:px-10 lg:px-20 bg-surface-container-low">
+    <div class="max-w-7xl mx-auto">
+      <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 sm:mb-20 gap-6 sm:gap-8">
+        <div class="max-w-2xl anim-slide-left">
+          <span class="font-label uppercase tracking-widest text-on-primary-fixed-variant font-semibold text-xs mb-4 block">Nuestros Servicios</span>
+          <h2 class="font-headline text-3xl sm:text-4xl font-bold text-primary">
+            Soluciones integrales para comunidades modernas.
+          </h2>
+        </div>
+        <p class="text-on-surface-variant max-w-sm pb-2 anim-slide-right text-sm sm:text-base">
+          Gestión eficiente que garantiza la plusvalía de tu propiedad y la armonía de tu comunidad.
+        </p>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 sm:gap-8">
+        <div class="anim-fade-up anim-delay-100 card-lift bg-surface-container-lowest p-8 sm:p-10 rounded-xl hover:bg-white transition-colors group">
+          <div class="w-14 h-14 rounded-full bg-secondary-container flex items-center justify-center mb-6 sm:mb-8 group-hover:bg-primary transition-colors">
+            <span class="material-symbols-outlined text-primary group-hover:text-white icon-bounce">support_agent</span>
+          </div>
+          <h3 class="font-headline text-xl font-bold text-primary mb-4">Atención en línea</h3>
+          <p class="text-on-surface-variant font-light leading-relaxed text-sm sm:text-base">
+            Soporte 24/7 a través de nuestra plataforma digital para reportes, pagos y consultas inmediatas de los residentes.
+          </p>
+        </div>
+        <div class="anim-fade-up anim-delay-200 card-lift bg-surface-container-lowest p-8 sm:p-10 rounded-xl hover:bg-white transition-colors group">
+          <div class="w-14 h-14 rounded-full bg-secondary-container flex items-center justify-center mb-6 sm:mb-8 group-hover:bg-primary transition-colors">
+            <span class="material-symbols-outlined text-primary group-hover:text-white icon-bounce">construction</span>
+          </div>
+          <h3 class="font-headline text-xl font-bold text-primary mb-4">Mantenimiento</h3>
+          <p class="text-on-surface-variant font-light leading-relaxed text-sm sm:text-base">
+            Planes preventivos y correctivos rigurosos para sistemas eléctricos, hidráulicos y estructurales del edificio.
+          </p>
+        </div>
+        <div class="anim-fade-up anim-delay-300 card-lift bg-surface-container-lowest p-8 sm:p-10 rounded-xl hover:bg-white transition-colors group sm:col-span-2 md:col-span-1">
+          <div class="w-14 h-14 rounded-full bg-secondary-container flex items-center justify-center mb-6 sm:mb-8 group-hover:bg-primary transition-colors">
+            <span class="material-symbols-outlined text-primary group-hover:text-white icon-bounce">domain</span>
+          </div>
+          <h3 class="font-headline text-xl font-bold text-primary mb-4">Espacios comunes</h3>
+          <p class="text-on-surface-variant font-light leading-relaxed text-sm sm:text-base">
+            Gestión impecable de áreas verdes, piscinas y salones de eventos para el disfrute de todos los vecinos.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Us Section -->
+  <section class="py-20 sm:py-32 px-6 sm:px-10 lg:px-20">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 sm:gap-24 items-center">
+      <div class="relative anim-slide-left">
+        <div class="aspect-[4/5] rounded-xl overflow-hidden shadow-2xl">
+          <img
+            alt="Lobby moderno y elegante de un edificio"
+            class="w-full h-full object-cover"
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuCp8wWs15neYt5ZaWNmxjPHlm1VoaNZLZi_j7bBBfG1EsATRGvW7-sjmtsNLZtMX_8-5XcROb059V8L5KqCvK16d2SWoF_814-uxBH-UW-4gP2WBMW_I3wjZsz7LLyrjey_tV0PnTP6H_63pUkYjjZK3sF1hBcRTZRE-FQngVyFQ1B-RP6aPV8Sx1b6e5742yJrqZ0lPevD2vo8BaHQtrHe-WgtgbNmC3fen3U48R2FqRHc-RclfvMSvJWP8wH5ehFgg7G5QnU36IJc"
+          />
+        </div>
+        <div class="badge-float absolute -bottom-6 sm:-bottom-10 -right-0 sm:-right-10 bg-primary-container p-8 sm:p-12 rounded-xl text-on-primary shadow-xl">
+          <div class="text-4xl sm:text-5xl font-extrabold mb-1">+50</div>
+          <div class="font-label uppercase tracking-widest text-xs opacity-70">Edificios Administrados</div>
+        </div>
+      </div>
+      <div class="anim-slide-right mt-8 md:mt-0">
+        <span class="font-label uppercase tracking-widest text-on-primary-fixed-variant font-semibold text-xs mb-4 block">Nuestra Misión</span>
+        <h2 class="font-headline text-3xl sm:text-4xl font-bold text-primary mb-6 sm:mb-8 leading-tight">
+          Excelencia y transparencia en cada m².
+        </h2>
+        <p class="text-base sm:text-lg text-on-surface-variant mb-6 sm:mb-8 leading-relaxed">
+          En PMJ, entendemos que un edificio no es solo una estructura, es el hogar y el patrimonio de muchas familias.
+          Nuestra gestión se basa en pilares de honestidad radical y eficiencia tecnológica.
+        </p>
+        <div class="space-y-6">
+          <div class="flex items-start gap-4 anim-fade-up anim-delay-100">
+            <div class="mt-1 text-on-primary-container flex-shrink-0">
+              <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1">verified</span>
+            </div>
+            <div>
+              <h4 class="font-bold text-primary">Experiencia comprobada</h4>
+              <p class="text-on-surface-variant text-sm">Más de una década optimizando recursos en edificios de alta gama.</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-4 anim-fade-up anim-delay-200">
+            <div class="mt-1 text-on-primary-container flex-shrink-0">
+              <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1">visibility</span>
+            </div>
+            <div>
+              <h4 class="font-bold text-primary">Transparencia Total</h4>
+              <p class="text-on-surface-variant text-sm">Acceso en tiempo real a estados de cuenta y gastos de la comunidad.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section class="py-20 sm:py-32 px-6 sm:px-10 lg:px-20 bg-surface-container-low">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center mb-12 sm:mb-20 anim-fade-up">
+        <span class="font-label uppercase tracking-widest text-on-primary-fixed-variant font-semibold text-xs mb-4 block">Experiencias</span>
+        <h2 class="font-headline text-3xl sm:text-4xl font-bold text-primary">Lo que dicen nuestros clientes</h2>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 sm:gap-8">
+        <div class="anim-fade-up anim-delay-100 card-lift bg-white p-8 sm:p-10 rounded-xl shadow-sm border border-outline-variant/20 flex flex-col justify-between">
+          <div class="mb-6 sm:mb-8">
+            <span class="material-symbols-outlined text-on-primary-container opacity-30 text-5xl mb-4 block">format_quote</span>
+            <p class="text-on-surface-variant leading-relaxed italic text-sm sm:text-base">
+              "La transparencia en las cuentas ha sido un cambio radical para nuestra comunidad. Por primera vez todos los vecinos entienden en qué se gasta su dinero."
+            </p>
+          </div>
+          <div class="flex items-center gap-4">
+            <div class="w-12 h-12 rounded-full overflow-hidden bg-surface-container flex items-center justify-center flex-shrink-0">
+              <span class="material-symbols-outlined text-primary">person</span>
+            </div>
+            <div>
+              <div class="font-bold text-primary text-sm">Ricardo Méndez</div>
+              <div class="text-on-surface-variant text-xs font-label">Presidente del Comité</div>
+            </div>
+          </div>
+        </div>
+        <div class="anim-fade-up anim-delay-200 card-lift bg-white p-8 sm:p-10 rounded-xl shadow-sm border border-outline-variant/20 flex flex-col justify-between">
+          <div class="mb-6 sm:mb-8">
+            <span class="material-symbols-outlined text-on-primary-container opacity-30 text-5xl mb-4 block">format_quote</span>
+            <p class="text-on-surface-variant leading-relaxed italic text-sm sm:text-base">
+              "El mantenimiento preventivo ha salvado nuestros ascensores de averías costosas. PMJ realmente se preocupa por la plusvalía a largo plazo."
+            </p>
+          </div>
+          <div class="flex items-center gap-4">
+            <div class="w-12 h-12 rounded-full overflow-hidden bg-surface-container flex items-center justify-center flex-shrink-0">
+              <span class="material-symbols-outlined text-primary">person_4</span>
+            </div>
+            <div>
+              <div class="font-bold text-primary text-sm">Carmen Gloria</div>
+              <div class="text-on-surface-variant text-xs font-label">Residente Edificio Alameda</div>
+            </div>
+          </div>
+        </div>
+        <div class="anim-fade-up anim-delay-300 card-lift bg-white p-8 sm:p-10 rounded-xl shadow-sm border border-outline-variant/20 flex flex-col justify-between sm:col-span-2 md:col-span-1">
+          <div class="mb-6 sm:mb-8">
+            <span class="material-symbols-outlined text-on-primary-container opacity-30 text-5xl mb-4 block">format_quote</span>
+            <p class="text-on-surface-variant leading-relaxed italic text-sm sm:text-base">
+              "La plataforma en línea facilita todo: reportar fallas, pagar gastos y reservar espacios comunes. Es gestión del siglo XXI."
+            </p>
+          </div>
+          <div class="flex items-center gap-4">
+            <div class="w-12 h-12 rounded-full overflow-hidden bg-surface-container flex items-center justify-center flex-shrink-0">
+              <span class="material-symbols-outlined text-primary">person_3</span>
+            </div>
+            <div>
+              <div class="font-bold text-primary text-sm">Andrés Valdés</div>
+              <div class="text-on-surface-variant text-xs font-label">Administrador Condominio</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Blog Preview Section -->
+  <section class="py-20 sm:py-32 px-6 sm:px-10 lg:px-20 bg-surface-container">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center mb-10 sm:mb-16 anim-fade-up">
+        <h2 class="font-headline text-3xl sm:text-4xl font-bold text-primary mb-4">Perspectivas de Gestión</h2>
+        <p class="text-on-surface-variant">Consejos y novedades sobre la vida en comunidad y mantenimiento.</p>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8 sm:gap-10">
+        <article class="anim-fade-up anim-delay-100 card-lift bg-surface rounded-xl overflow-hidden group cursor-pointer border border-transparent hover:border-outline-variant/20 transition-all">
+          <div class="aspect-video overflow-hidden">
+            <img
+              alt="Sala de estar de apartamento moderno"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuCQzhj3CHedynP4gDugrmWZNylRISdT9Eyy0PEf2d4hbDScAfJP7njjxczem_15WQvwdHFhOVgWqJDBN-HL6NOI595V_NxH-Hu3AyXMVg9kgjwJy3qddGVaKOBV2Ou_peyNYFK9Uv-U7ZFKQPiIWryaHFWvIKfU-WNOD_YsPoIN2dxPGLK7zuoM6-IlB1USna4NODXbBkWa1ZfdIEJzKPj2Covv0acaUBT5S5eEnxzTyRI6lvXWe3WZK10ZjMb-O13BPiP3oRhSDga1"
+            />
+          </div>
+          <div class="p-6 sm:p-8">
+            <div class="font-label text-xs text-on-surface-variant mb-3">14 OCT, 2024</div>
+            <h3 class="font-headline text-lg font-bold text-primary mb-4 group-hover:text-on-primary-container transition-colors">
+              Cómo mejorar la convivencia en tu edificio este 2024
+            </h3>
+            <p class="text-on-surface-variant text-sm line-clamp-2">
+              Descubre las claves para fomentar un ambiente de respeto y armonía entre vecinos.
+            </p>
+          </div>
+        </article>
+        <article class="anim-fade-up anim-delay-200 card-lift bg-surface rounded-xl overflow-hidden group cursor-pointer border border-transparent hover:border-outline-variant/20 transition-all">
+          <div class="aspect-video overflow-hidden">
+            <img
+              alt="Técnico trabajando en ascensor"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuAxmV6WN5NTjMYI1JqjgVF3qZMd4w-7W7uVLOtmIlaIF2zeXAzwi-EYB5T6MGz9hnc6Szk9GRh0fzYu5Ehys4XBhP0A2fIJf2gi4ckOnfAmoGAf37sOe4DJwN6ro4L1laTrcyn5rhziGw9jlk2z4XJLjH2M6uZm6nhquIDESFK5z54NDrgoHuetZC5SkPjdlfRAPFFpHNXPkm1Iw6H11KaGacMt8JRFG8zLWbpNWjsZQquG48lMMRQZ86s39szd7bjoqd-ht-mZiQLQ"
+            />
+          </div>
+          <div class="p-6 sm:p-8">
+            <div class="font-label text-xs text-on-surface-variant mb-3">08 OCT, 2024</div>
+            <h3 class="font-headline text-lg font-bold text-primary mb-4 group-hover:text-on-primary-container transition-colors">
+              La importancia del mantenimiento preventivo de ascensores
+            </h3>
+            <p class="text-on-surface-variant text-sm line-clamp-2">
+              Evita gastos innecesarios y accidentes con un cronograma de revisión técnica riguroso.
+            </p>
+          </div>
+        </article>
+        <article class="anim-fade-up anim-delay-300 card-lift bg-surface rounded-xl overflow-hidden group cursor-pointer border border-transparent hover:border-outline-variant/20 transition-all sm:col-span-2 md:col-span-1">
+          <div class="aspect-video overflow-hidden">
+            <img
+              alt="Paneles solares en techo de edificio"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuDogX0guhga8zlGol6DppoPQcT4p09EebmFp5sR-mBNW-PSi99Q7C7wlGcgV8wclYnnl4udy5jbUmMJyWZsFPz7oIpu2d0HRfNg7lZ3D3m9LxCA2EsJeY0IW5GOLQOQOx_2cxrUduXUSwzM-gMYFCHui6bYqFsVQxUev9t77TD6Kpw_PbLzgaH9_DvRgkNpBDiRGMN4L7v4mdsfXpEkxHzRhhiOInUx7D7CAxSrRw9D4r2fZLW3OidXRvf0Rj1VC96whsJ2KalcaQJk"
+            />
+          </div>
+          <div class="p-6 sm:p-8">
+            <div class="font-label text-xs text-on-surface-variant mb-3">01 OCT, 2024</div>
+            <h3 class="font-headline text-lg font-bold text-primary mb-4 group-hover:text-on-primary-container transition-colors">
+              Sustentabilidad: Reduciendo gastos comunes con energía solar
+            </h3>
+            <p class="text-on-surface-variant text-sm line-clamp-2">
+              Analizamos el ROI de instalar paneles solares en edificios residenciales modernos.
+            </p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="py-20 sm:py-32 px-6 sm:px-10 lg:px-20">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 sm:gap-20">
+        <div class="anim-slide-left">
+          <h2 class="font-headline text-3xl sm:text-4xl font-bold text-primary mb-6">Hablemos de tu edificio.</h2>
+          <p class="text-on-surface-variant mb-8 sm:mb-12 max-w-md">
+            Estamos listos para brindarte la asesoría que tu comunidad necesita. Déjanos tus datos y nos pondremos en contacto.
+          </p>
+          <div class="space-y-6 sm:space-y-8">
+            <div class="flex items-center gap-4 sm:gap-6 anim-fade-up anim-delay-100">
+              <div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center text-primary flex-shrink-0">
+                <span class="material-symbols-outlined">call</span>
+              </div>
+              <div>
+                <div class="text-sm text-on-surface-variant">Teléfono</div>
+                <div class="font-bold">+56 9 1234 5678</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-4 sm:gap-6 anim-fade-up anim-delay-200">
+              <div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center text-primary flex-shrink-0">
+                <span class="material-symbols-outlined">mail</span>
+              </div>
+              <div>
+                <div class="text-sm text-on-surface-variant">Email</div>
+                <div class="font-bold">contacto@pmj.cl</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-4 sm:gap-6 anim-fade-up anim-delay-300">
+              <div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center text-primary flex-shrink-0">
+                <span class="material-symbols-outlined">location_on</span>
+              </div>
+              <div>
+                <div class="text-sm text-on-surface-variant">Dirección</div>
+                <div class="font-bold">Av. Apoquindo 3000, Las Condes</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="anim-slide-right bg-surface-container-lowest p-8 sm:p-12 rounded-xl border border-outline-variant/10 shadow-sm">
+          <ContactForm variant="compact" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Footer />
+</BaseLayout>

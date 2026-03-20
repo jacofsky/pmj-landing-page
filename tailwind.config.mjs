@@ -1,0 +1,76 @@
+/** @type {import('tailwindcss').Config} */
+export default {
+  content: ['./src/**/*.{astro,html,js,jsx,md,mdx,svelte,ts,tsx,vue}'],
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        primary: '#041534',
+        'primary-container': '#1b2a4a',
+        'primary-fixed': '#d9e2ff',
+        'primary-fixed-dim': '#b7c6ee',
+        'on-primary': '#ffffff',
+        'on-primary-container': '#8392b7',
+        'on-primary-fixed': '#0a1a3a',
+        'on-primary-fixed-variant': '#384668',
+        'inverse-primary': '#b7c6ee',
+
+        secondary: '#545f72',
+        'secondary-container': '#d5e0f7',
+        'secondary-fixed': '#d8e3fa',
+        'secondary-fixed-dim': '#bcc7dd',
+        'on-secondary': '#ffffff',
+        'on-secondary-container': '#586377',
+        'on-secondary-fixed': '#111c2c',
+        'on-secondary-fixed-variant': '#3c475a',
+
+        tertiary: '#211300',
+        'tertiary-container': '#3c2600',
+        'tertiary-fixed': '#ffddb0',
+        'tertiary-fixed-dim': '#e7c08b',
+        'on-tertiary': '#ffffff',
+        'on-tertiary-container': '#ae8c5b',
+        'on-tertiary-fixed': '#281800',
+        'on-tertiary-fixed-variant': '#5c4218',
+
+        surface: '#fbf8fc',
+        'surface-bright': '#fbf8fc',
+        'surface-dim': '#dbd9dc',
+        'surface-variant': '#e4e2e5',
+        'surface-tint': '#4f5e81',
+        'surface-container-lowest': '#ffffff',
+        'surface-container-low': '#f5f3f6',
+        'surface-container': '#efedf0',
+        'surface-container-high': '#eae7eb',
+        'surface-container-highest': '#e4e2e5',
+        'inverse-surface': '#303033',
+        'inverse-on-surface': '#f2f0f3',
+
+        background: '#fbf8fc',
+        'on-background': '#1b1b1e',
+        'on-surface': '#1b1b1e',
+        'on-surface-variant': '#45464e',
+
+        outline: '#75777f',
+        'outline-variant': '#c5c6cf',
+
+        error: '#ba1a1a',
+        'error-container': '#ffdad6',
+        'on-error': '#ffffff',
+        'on-error-container': '#93000a',
+      },
+      fontFamily: {
+        headline: ['Manrope', 'sans-serif'],
+        body: ['Manrope', 'sans-serif'],
+        label: ['Inter', 'sans-serif'],
+      },
+      borderRadius: {
+        DEFAULT: '0.125rem',
+        lg: '0.25rem',
+        xl: '0.5rem',
+        full: '0.75rem',
+      },
+    },
+  },
+  plugins: [],
+};

@@ -1,0 +1,119 @@
+---
+export interface Props {
+  activePage?: string;
+}
+
+const { activePage = '' } = Astro.props;
+
+const navLinks = [
+  { label: 'Inicio', href: '/' },
+  { label: 'Servicios', href: '/servicios' },
+  { label: 'Nosotros', href: '/nosotros' },
+  { label: 'Blog', href: '/blog' },
+  { label: 'Contacto', href: '/contacto' },
+];
+---
+
+<nav transition:name="nav" transition:animate="none" class="fixed top-0 w-full z-50 bg-white/80 backdrop-blur-md border-b border-slate-200/20 font-body antialiased">
+  <div class="flex justify-between items-center px-6 sm:px-10 lg:px-20 py-4">
+    <a href="/" class="text-xl font-bold tracking-tight text-primary">PMJ</a>
+
+    <!-- Desktop links -->
+    <div class="hidden md:flex items-center gap-10">
+      {navLinks.map((link) => (
+        <a
+          href={link.href}
+          class={
+            activePage === link.label
+              ? 'nav-link-animated text-primary font-semibold border-b-2 border-primary pb-1'
+              : 'nav-link-animated text-on-surface-variant hover:text-primary transition-colors'
+          }
+        >
+          {link.label}
+        </a>
+      ))}
+    </div>
+
+    <div class="flex items-center gap-3">
+      <!-- CTA (hidden on very small screens, shown from sm+) -->
+      <a
+        href="/contacto"
+        class="hidden sm:inline-flex btn-shimmer bg-primary text-on-primary px-5 py-2.5 rounded-lg font-medium hover:opacity-80 transition-all active:scale-95 duration-150 text-sm"
+      >
+        Solicitar cotización
+      </a>
+
+      <!-- Hamburger button -->
+      <button
+        id="nav-toggle"
+        class="md:hidden flex items-center justify-center w-10 h-10 rounded-lg hover:bg-surface-container transition-colors"
+        aria-label="Abrir menú"
+        aria-expanded="false"
+      >
+        <span class="material-symbols-outlined text-primary" id="nav-icon">menu</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile menu -->
+  <div
+    id="mobile-menu"
+    class="hidden md:hidden flex-col px-6 pb-6 pt-2 gap-1 bg-white/95 backdrop-blur-md border-t border-slate-200/20"
+  >
+    {navLinks.map((link) => (
+      <a
+        href={link.href}
+        class={
+          activePage === link.label
+            ? 'block py-3 px-4 rounded-lg text-primary font-semibold bg-primary/5'
+            : 'block py-3 px-4 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-container transition-colors'
+        }
+      >
+        {link.label}
+      </a>
+    ))}
+    <a
+      href="/contacto"
+      class="sm:hidden mt-2 btn-shimmer bg-primary text-on-primary px-5 py-3 rounded-lg font-medium text-center hover:opacity-80 transition-all"
+    >
+      Solicitar cotización
+    </a>
+  </div>
+</nav>
+
+<script>
+  function initNav() {
+    const toggle = document.getElementById('nav-toggle');
+    const menu = document.getElementById('mobile-menu');
+    const icon = document.getElementById('nav-icon');
+
+    if (!toggle || !menu || !icon) return;
+
+    toggle.addEventListener('click', () => {
+      const isOpen = !menu.classList.contains('hidden');
+      if (isOpen) {
+        menu.classList.add('hidden');
+        menu.classList.remove('flex');
+        icon.textContent = 'menu';
+        toggle.setAttribute('aria-expanded', 'false');
+      } else {
+        menu.classList.remove('hidden');
+        menu.classList.add('flex');
+        icon.textContent = 'close';
+        toggle.setAttribute('aria-expanded', 'true');
+      }
+    });
+
+    // Cerrar al hacer click en un link
+    menu.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        menu.classList.add('hidden');
+        menu.classList.remove('flex');
+        icon.textContent = 'menu';
+        toggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+  }
+
+  document.addEventListener('astro:page-load', initNav);
+</script>

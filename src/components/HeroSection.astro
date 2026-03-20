@@ -1,0 +1,29 @@
+---
+export interface Props {
+  image: string;
+  imageAlt: string;
+  height?: string;
+  overlayClass?: string;
+}
+
+const {
+  image,
+  imageAlt,
+  height = 'min-h-[819px]',
+  overlayClass = 'bg-gradient-to-r from-primary via-primary/80 to-transparent',
+} = Astro.props;
+---
+
+<section class={`relative ${height} flex items-center overflow-hidden`}>
+  <div class="absolute inset-0 z-0">
+    <img
+      src={image}
+      alt={imageAlt}
+      class="w-full h-full object-cover"
+    />
+    <div class={`absolute inset-0 ${overlayClass}`}></div>
+  </div>
+  <div class="relative z-10 w-full">
+    <slot />
+  </div>
+</section>

@@ -1,0 +1,105 @@
+---
+export interface Props {
+  variant?: 'full' | 'compact';
+}
+const { variant = 'full' } = Astro.props;
+---
+
+<form class="space-y-6">
+  {variant === 'full' ? (
+    <>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div class="relative group">
+          <label class="block font-label text-[10px] uppercase font-bold text-on-surface-variant mb-1 ml-1 tracking-wider">Nombre Completo</label>
+          <input
+            class="w-full bg-transparent border-0 border-b border-outline-variant/30 py-3 focus:ring-0 focus:border-primary transition-colors placeholder:text-outline/40"
+            placeholder="Ej. Juan Pérez"
+            type="text"
+          />
+        </div>
+        <div class="relative group">
+          <label class="block font-label text-[10px] uppercase font-bold text-on-surface-variant mb-1 ml-1 tracking-wider">Correo Electrónico</label>
+          <input
+            class="w-full bg-transparent border-0 border-b border-outline-variant/30 py-3 focus:ring-0 focus:border-primary transition-colors placeholder:text-outline/40"
+            placeholder="juan@empresa.cl"
+            type="email"
+          />
+        </div>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div class="relative group">
+          <label class="block font-label text-[10px] uppercase font-bold text-on-surface-variant mb-1 ml-1 tracking-wider">Teléfono</label>
+          <input
+            class="w-full bg-transparent border-0 border-b border-outline-variant/30 py-3 focus:ring-0 focus:border-primary transition-colors placeholder:text-outline/40"
+            placeholder="+56 9 ..."
+            type="tel"
+          />
+        </div>
+        <div class="relative group">
+          <label class="block font-label text-[10px] uppercase font-bold text-on-surface-variant mb-1 ml-1 tracking-wider">Nombre del Edificio</label>
+          <input
+            class="w-full bg-transparent border-0 border-b border-outline-variant/30 py-3 focus:ring-0 focus:border-primary transition-colors placeholder:text-outline/40"
+            placeholder="Ej. Torre Costanera"
+            type="text"
+          />
+        </div>
+      </div>
+      <div class="relative group">
+        <label class="block font-label text-[10px] uppercase font-bold text-on-surface-variant mb-1 ml-1 tracking-wider">Mensaje / Requerimiento</label>
+        <textarea
+          class="w-full bg-transparent border-0 border-b border-outline-variant/30 py-3 focus:ring-0 focus:border-primary transition-colors placeholder:text-outline/40 resize-none"
+          placeholder="¿Cómo podemos ayudarle hoy?"
+          rows="4"
+        ></textarea>
+      </div>
+      <button
+        class="bg-primary text-on-primary px-12 py-4 rounded font-bold hover:opacity-90 transition-all flex items-center gap-3"
+        type="submit"
+      >
+        Enviar Mensaje
+        <span class="material-symbols-outlined text-sm">arrow_forward</span>
+      </button>
+    </>
+  ) : (
+    <>
+      <div>
+        <label class="block font-label text-xs uppercase tracking-widest text-on-surface-variant mb-2">Nombre completo</label>
+        <input
+          class="w-full bg-transparent border-0 border-b border-outline/30 focus:ring-0 focus:border-primary px-0 py-2 transition-all"
+          placeholder="Juan Pérez"
+          type="text"
+        />
+      </div>
+      <div>
+        <label class="block font-label text-xs uppercase tracking-widest text-on-surface-variant mb-2">Correo electrónico</label>
+        <input
+          class="w-full bg-transparent border-0 border-b border-outline/30 focus:ring-0 focus:border-primary px-0 py-2 transition-all"
+          placeholder="juan@ejemplo.com"
+          type="email"
+        />
+      </div>
+      <div>
+        <label class="block font-label text-xs uppercase tracking-widest text-on-surface-variant mb-2">Edificio / Comunidad</label>
+        <input
+          class="w-full bg-transparent border-0 border-b border-outline/30 focus:ring-0 focus:border-primary px-0 py-2 transition-all"
+          placeholder="Nombre de tu edificio"
+          type="text"
+        />
+      </div>
+      <div>
+        <label class="block font-label text-xs uppercase tracking-widest text-on-surface-variant mb-2">Mensaje</label>
+        <textarea
+          class="w-full bg-transparent border-0 border-b border-outline/30 focus:ring-0 focus:border-primary px-0 py-2 transition-all resize-none"
+          placeholder="¿En qué podemos ayudarte?"
+          rows="4"
+        ></textarea>
+      </div>
+      <button
+        class="w-full signature-gradient text-on-primary py-4 rounded-lg font-bold hover:opacity-90 transition-all mt-4"
+        type="submit"
+      >
+        Enviar solicitud
+      </button>
+    </>
+  )}
+</form>
