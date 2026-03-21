@@ -3,103 +3,466 @@ export interface Props {
   variant?: 'full' | 'compact';
 }
 const { variant = 'full' } = Astro.props;
+const web3formsKey = import.meta.env.PUBLIC_WEB3FORMS_KEY;
 ---
 
-<form class="space-y-6">
-  {variant === 'full' ? (
-    <>
+{variant === 'full' ? (
+  <div class="relative">
+
+    <!-- ─── Toast de éxito ─────────────────────────────────────────── -->
+    <div
+      id="pmj-toast"
+      class="fixed bottom-6 right-6 z-50 flex items-start gap-4 bg-primary text-white px-6 py-5 rounded-xl shadow-2xl max-w-sm translate-y-24 opacity-0 pointer-events-none transition-all duration-500"
+      role="alert"
+      aria-live="polite"
+    >
+      <div class="w-9 h-9 rounded-full bg-white/15 flex items-center justify-center shrink-0 mt-0.5">
+        <span class="material-symbols-outlined text-white text-lg" style="font-variation-settings:'FILL' 1">check_circle</span>
+      </div>
+      <div>
+        <p class="font-bold text-sm font-headline">¡Consulta enviada!</p>
+        <p class="text-white/75 text-xs mt-0.5 leading-relaxed">
+          Un ejecutivo se pondrá en contacto<br/>dentro de 24 horas hábiles.
+        </p>
+      </div>
+      <button
+        id="pmj-toast-close"
+        class="ml-auto -mr-1 -mt-1 w-7 h-7 flex items-center justify-center rounded-full hover:bg-white/15 transition-colors shrink-0"
+        aria-label="Cerrar aviso"
+      >
+        <span class="material-symbols-outlined text-white/70 text-base">close</span>
+      </button>
+    </div>
+
+    <!-- ─── Formulario principal ───────────────────────────────────── -->
+    <form
+      id="pmj-contact-form"
+      action="https://api.web3forms.com/submit"
+      method="POST"
+      enctype="multipart/form-data"
+      class="space-y-6"
+      novalidate
+    >
+      <!-- Web3Forms access key -->
+      <input type="hidden" name="access_key" value={web3formsKey} />
+      <!-- Asunto del email -->
+      <input type="hidden" name="subject" value="Nueva consulta desde PMJ — Sitio web" />
+      <!-- Honeypot antispam -->
+      <input type="checkbox" name="botcheck" class="hidden" style="display:none" aria-hidden="true" />
+
       <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
         <div class="relative group">
-          <label class="block font-label text-[10px] uppercase font-bold text-on-surface-variant mb-1 ml-1 tracking-wider">Nombre Completo</label>
+          <label class="block font-label text-[10px] uppercase font-bold text-on-surface-variant mb-1 ml-1 tracking-wider" for="cf-nombre">
+            Nombre Completo <span class="text-error">*</span>
+          </label>
           <input
-            class="w-full bg-transparent border-0 border-b border-outline-variant/30 py-3 focus:ring-0 focus:border-primary transition-colors placeholder:text-outline/40"
+            id="cf-nombre"
+            name="nombre"
+            class="w-full bg-transparent border-0 border-b border-outline-variant/30 py-3 focus:ring-0 focus:outline-none focus:border-primary transition-colors placeholder:text-outline/40"
             placeholder="Ej. Juan Pérez"
             type="text"
+            required
           />
         </div>
         <div class="relative group">
-          <label class="block font-label text-[10px] uppercase font-bold text-on-surface-variant mb-1 ml-1 tracking-wider">Correo Electrónico</label>
+          <label class="block font-label text-[10px] uppercase font-bold text-on-surface-variant mb-1 ml-1 tracking-wider" for="cf-email">
+            Correo Electrónico <span class="text-error">*</span>
+          </label>
           <input
-            class="w-full bg-transparent border-0 border-b border-outline-variant/30 py-3 focus:ring-0 focus:border-primary transition-colors placeholder:text-outline/40"
+            id="cf-email"
+            name="email"
+            class="w-full bg-transparent border-0 border-b border-outline-variant/30 py-3 focus:ring-0 focus:outline-none focus:border-primary transition-colors placeholder:text-outline/40"
             placeholder="juan@empresa.cl"
             type="email"
+            required
           />
         </div>
       </div>
+
       <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
         <div class="relative group">
-          <label class="block font-label text-[10px] uppercase font-bold text-on-surface-variant mb-1 ml-1 tracking-wider">Teléfono</label>
+          <label class="block font-label text-[10px] uppercase font-bold text-on-surface-variant mb-1 ml-1 tracking-wider" for="cf-telefono">
+            Teléfono
+          </label>
           <input
-            class="w-full bg-transparent border-0 border-b border-outline-variant/30 py-3 focus:ring-0 focus:border-primary transition-colors placeholder:text-outline/40"
+            id="cf-telefono"
+            name="telefono"
+            class="w-full bg-transparent border-0 border-b border-outline-variant/30 py-3 focus:ring-0 focus:outline-none focus:border-primary transition-colors placeholder:text-outline/40"
             placeholder="+56 9 ..."
             type="tel"
           />
         </div>
         <div class="relative group">
-          <label class="block font-label text-[10px] uppercase font-bold text-on-surface-variant mb-1 ml-1 tracking-wider">Nombre del Edificio</label>
+          <label class="block font-label text-[10px] uppercase font-bold text-on-surface-variant mb-1 ml-1 tracking-wider" for="cf-edificio">
+            Nombre del Edificio
+          </label>
           <input
-            class="w-full bg-transparent border-0 border-b border-outline-variant/30 py-3 focus:ring-0 focus:border-primary transition-colors placeholder:text-outline/40"
+            id="cf-edificio"
+            name="edificio"
+            class="w-full bg-transparent border-0 border-b border-outline-variant/30 py-3 focus:ring-0 focus:outline-none focus:border-primary transition-colors placeholder:text-outline/40"
             placeholder="Ej. Torre Costanera"
             type="text"
           />
         </div>
       </div>
+
       <div class="relative group">
-        <label class="block font-label text-[10px] uppercase font-bold text-on-surface-variant mb-1 ml-1 tracking-wider">Mensaje / Requerimiento</label>
+        <label class="block font-label text-[10px] uppercase font-bold text-on-surface-variant mb-1 ml-1 tracking-wider" for="cf-mensaje">
+          Mensaje / Requerimiento
+        </label>
         <textarea
-          class="w-full bg-transparent border-0 border-b border-outline-variant/30 py-3 focus:ring-0 focus:border-primary transition-colors placeholder:text-outline/40 resize-none"
+          id="cf-mensaje"
+          name="mensaje"
+          class="w-full bg-transparent border-0 border-b border-outline-variant/30 py-3 focus:ring-0 focus:outline-none focus:border-primary transition-colors placeholder:text-outline/40 resize-none"
           placeholder="¿Cómo podemos ayudarle hoy?"
           rows="4"
         ></textarea>
       </div>
+
+      <!-- ─── Input file mejorado ─────────────────────────────────── -->
+      <div>
+        <label class="block font-label text-[10px] uppercase font-bold text-on-surface-variant mb-3 ml-1 tracking-wider">
+          Adjuntar Documento <span class="text-outline/50 font-normal normal-case">(opcional)</span>
+        </label>
+
+        <label
+          id="cf-file-zone"
+          for="cf-archivo"
+          class="group flex flex-col items-center justify-center gap-3 w-full border border-dashed border-outline-variant/40 rounded-xl py-8 px-6 cursor-pointer
+                 hover:border-primary/40 hover:bg-primary/[0.03]
+                 transition-all duration-200"
+        >
+          <!-- Ícono -->
+          <div class="w-11 h-11 rounded-full bg-primary-fixed-dim/60 flex items-center justify-center group-hover:bg-primary-fixed-dim transition-colors duration-200">
+            <span class="material-symbols-outlined text-primary text-xl" style="font-variation-settings:'FILL' 0,'wght' 300">upload_file</span>
+          </div>
+
+          <!-- Estado vacío -->
+          <div id="cf-file-empty" class="text-center">
+            <p class="text-sm font-semibold text-on-surface-variant group-hover:text-primary transition-colors duration-200">
+              Haga clic o arrastre un archivo aquí
+            </p>
+            <p class="text-xs text-outline/60 mt-1">PDF, JPG, PNG — máx. 5 MB</p>
+          </div>
+
+          <!-- Estado con archivo seleccionado (oculto por defecto) -->
+          <div id="cf-file-selected" class="hidden flex-col items-center gap-1 text-center">
+            <p id="cf-file-name" class="text-sm font-bold text-primary break-all"></p>
+            <p id="cf-file-size" class="text-xs text-outline/60"></p>
+            <button
+              type="button"
+              id="cf-file-remove"
+              class="mt-2 text-xs text-error/70 hover:text-error font-medium flex items-center gap-1 transition-colors"
+            >
+              <span class="material-symbols-outlined text-sm">delete</span>
+              Quitar archivo
+            </button>
+          </div>
+        </label>
+
+        <input
+          id="cf-archivo"
+          name="adjunto"
+          type="file"
+          accept=".pdf,.jpg,.jpeg,.png,.webp"
+          class="sr-only"
+        />
+      </div>
+
+      <!-- ─── Submit ───────────────────────────────────────────────── -->
       <button
-        class="bg-primary text-on-primary px-12 py-4 rounded font-bold hover:opacity-90 transition-all flex items-center gap-3"
+        id="pmj-submit-btn"
+        class="bg-primary text-on-primary px-12 py-4 rounded font-bold hover:opacity-90 transition-all flex items-center gap-3 disabled:opacity-50 disabled:cursor-not-allowed"
         type="submit"
       >
-        Enviar Mensaje
-        <span class="material-symbols-outlined text-sm">arrow_forward</span>
+        <span id="pmj-btn-label">Enviar Mensaje</span>
+        <span id="pmj-btn-icon" class="material-symbols-outlined text-sm">arrow_forward</span>
+        <!-- Spinner (oculto por defecto) -->
+        <svg id="pmj-btn-spinner" class="hidden animate-spin h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+          <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+          <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8z"></path>
+        </svg>
       </button>
-    </>
-  ) : (
-    <>
+
+    </form>
+  </div>
+
+) : (
+
+  <!-- ─── Variant compact ────────────────────────────────────────── -->
+  <div class="relative">
+
+    <!-- Toast compact -->
+    <div
+      id="pmj-toast-compact"
+      class="fixed bottom-6 right-6 z-50 flex items-start gap-4 bg-primary text-white px-6 py-5 rounded-xl shadow-2xl max-w-sm translate-y-24 opacity-0 pointer-events-none transition-all duration-500"
+      role="alert"
+      aria-live="polite"
+    >
+      <div class="w-9 h-9 rounded-full bg-white/15 flex items-center justify-center shrink-0 mt-0.5">
+        <span class="material-symbols-outlined text-white text-lg" style="font-variation-settings:'FILL' 1">check_circle</span>
+      </div>
       <div>
-        <label class="block font-label text-xs uppercase tracking-widest text-on-surface-variant mb-2">Nombre completo</label>
+        <p class="font-bold text-sm font-headline">¡Consulta enviada!</p>
+        <p class="text-white/75 text-xs mt-0.5">Nos pondremos en contacto pronto.</p>
+      </div>
+    </div>
+
+    <form
+      id="pmj-contact-form-compact"
+      action="https://api.web3forms.com/submit"
+      method="POST"
+      class="space-y-6"
+      novalidate
+    >
+      <input type="hidden" name="access_key" value={web3formsKey} />
+      <input type="hidden" name="subject" value="Nueva consulta desde PMJ — Sitio web" />
+      <input type="checkbox" name="botcheck" class="hidden" style="display:none" aria-hidden="true" />
+
+      <div>
+        <label class="block font-label text-xs uppercase tracking-widest text-on-surface-variant mb-2" for="cc-nombre">Nombre completo <span class="text-error">*</span></label>
         <input
-          class="w-full bg-transparent border-0 border-b border-outline/30 focus:ring-0 focus:border-primary px-0 py-2 transition-all"
+          id="cc-nombre"
+          name="nombre"
+          class="w-full bg-transparent border-0 border-b border-outline/30 focus:ring-0 focus:outline-none focus:border-primary px-0 py-2 transition-all"
           placeholder="Juan Pérez"
           type="text"
+          required
         />
       </div>
       <div>
-        <label class="block font-label text-xs uppercase tracking-widest text-on-surface-variant mb-2">Correo electrónico</label>
+        <label class="block font-label text-xs uppercase tracking-widest text-on-surface-variant mb-2" for="cc-email">Correo electrónico <span class="text-error">*</span></label>
         <input
-          class="w-full bg-transparent border-0 border-b border-outline/30 focus:ring-0 focus:border-primary px-0 py-2 transition-all"
+          id="cc-email"
+          name="email"
+          class="w-full bg-transparent border-0 border-b border-outline/30 focus:ring-0 focus:outline-none focus:border-primary px-0 py-2 transition-all"
           placeholder="juan@ejemplo.com"
           type="email"
+          required
         />
       </div>
       <div>
-        <label class="block font-label text-xs uppercase tracking-widest text-on-surface-variant mb-2">Edificio / Comunidad</label>
+        <label class="block font-label text-xs uppercase tracking-widest text-on-surface-variant mb-2" for="cc-edificio">Edificio / Comunidad</label>
         <input
-          class="w-full bg-transparent border-0 border-b border-outline/30 focus:ring-0 focus:border-primary px-0 py-2 transition-all"
+          id="cc-edificio"
+          name="edificio"
+          class="w-full bg-transparent border-0 border-b border-outline/30 focus:ring-0 focus:outline-none focus:border-primary px-0 py-2 transition-all"
           placeholder="Nombre de tu edificio"
           type="text"
         />
       </div>
       <div>
-        <label class="block font-label text-xs uppercase tracking-widest text-on-surface-variant mb-2">Mensaje</label>
+        <label class="block font-label text-xs uppercase tracking-widest text-on-surface-variant mb-2" for="cc-mensaje">Mensaje</label>
         <textarea
-          class="w-full bg-transparent border-0 border-b border-outline/30 focus:ring-0 focus:border-primary px-0 py-2 transition-all resize-none"
+          id="cc-mensaje"
+          name="mensaje"
+          class="w-full bg-transparent border-0 border-b border-outline/30 focus:ring-0 focus:outline-none focus:border-primary px-0 py-2 transition-all resize-none"
           placeholder="¿En qué podemos ayudarte?"
           rows="4"
         ></textarea>
       </div>
       <button
-        class="w-full signature-gradient text-on-primary py-4 rounded-lg font-bold hover:opacity-90 transition-all mt-4"
+        id="pmj-submit-btn-compact"
+        class="w-full signature-gradient text-on-primary py-4 rounded-lg font-bold hover:opacity-90 transition-all mt-4 flex items-center justify-center gap-2 disabled:opacity-50"
         type="submit"
       >
-        Enviar solicitud
+        <span id="pmj-btn-label-compact">Enviar solicitud</span>
+        <svg id="pmj-btn-spinner-compact" class="hidden animate-spin h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+          <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+          <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8z"></path>
+        </svg>
       </button>
-    </>
-  )}
-</form>
+    </form>
+  </div>
+)}
+
+<script>
+// ─── Utilidad: mostrar / ocultar toast ────────────────────────────
+function showToast(id: string) {
+  const toast = document.getElementById(id);
+  if (!toast) return;
+  toast.classList.remove('translate-y-24', 'opacity-0', 'pointer-events-none');
+  toast.classList.add('translate-y-0', 'opacity-100');
+  setTimeout(() => hideToast(id), 6000);
+}
+function hideToast(id: string) {
+  const toast = document.getElementById(id);
+  if (!toast) return;
+  toast.classList.add('translate-y-24', 'opacity-0', 'pointer-events-none');
+  toast.classList.remove('translate-y-0', 'opacity-100');
+}
+
+// ─── Botón cerrar toast principal ─────────────────────────────────
+const closeBtn = document.getElementById('pmj-toast-close');
+if (closeBtn) {
+  closeBtn.addEventListener('click', () => hideToast('pmj-toast'));
+}
+
+// ─── Input file — UX mejorada ─────────────────────────────────────
+const fileInput   = document.getElementById('cf-archivo') as HTMLInputElement | null;
+const fileZone    = document.getElementById('cf-file-zone');
+const fileEmpty   = document.getElementById('cf-file-empty');
+const fileSelected = document.getElementById('cf-file-selected');
+const fileName    = document.getElementById('cf-file-name');
+const fileSize    = document.getElementById('cf-file-size');
+const fileRemove  = document.getElementById('cf-file-remove');
+
+function formatBytes(bytes: number) {
+  if (bytes < 1024) return bytes + ' B';
+  if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+  return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
+}
+
+function setFileSelected(file: File) {
+  if (!fileName || !fileSize || !fileEmpty || !fileSelected) return;
+  fileName.textContent = file.name;
+  fileSize.textContent = formatBytes(file.size);
+  fileEmpty.classList.add('hidden');
+  fileSelected.classList.remove('hidden');
+  fileSelected.classList.add('flex');
+  if (fileZone) {
+    fileZone.classList.add('border-primary/50', 'bg-primary/[0.04]');
+    fileZone.classList.remove('border-outline-variant/40');
+  }
+}
+
+function clearFile() {
+  if (!fileInput || !fileEmpty || !fileSelected) return;
+  fileInput.value = '';
+  fileEmpty.classList.remove('hidden');
+  fileSelected.classList.add('hidden');
+  fileSelected.classList.remove('flex');
+  if (fileZone) {
+    fileZone.classList.remove('border-primary/50', 'bg-primary/[0.04]');
+    fileZone.classList.add('border-outline-variant/40');
+  }
+}
+
+if (fileInput) {
+  fileInput.addEventListener('change', () => {
+    if (fileInput.files && fileInput.files[0]) {
+      setFileSelected(fileInput.files[0]);
+    }
+  });
+}
+if (fileRemove) {
+  fileRemove.addEventListener('click', (e) => {
+    e.preventDefault();
+    clearFile();
+  });
+}
+
+// Drag & drop
+if (fileZone && fileInput) {
+  fileZone.addEventListener('dragover', (e) => {
+    e.preventDefault();
+    fileZone.classList.add('border-primary/60', 'bg-primary/[0.06]');
+  });
+  fileZone.addEventListener('dragleave', () => {
+    fileZone.classList.remove('border-primary/60', 'bg-primary/[0.06]');
+  });
+  fileZone.addEventListener('drop', (e) => {
+    e.preventDefault();
+    fileZone.classList.remove('border-primary/60', 'bg-primary/[0.06]');
+    const dt = (e as DragEvent).dataTransfer;
+    if (dt && dt.files.length > 0) {
+      // Asignar el archivo al input
+      const dataTransfer = new DataTransfer();
+      dataTransfer.items.add(dt.files[0]);
+      fileInput.files = dataTransfer.files;
+      setFileSelected(dt.files[0]);
+    }
+  });
+}
+
+// ─── Submit form FULL ─────────────────────────────────────────────
+const fullForm = document.getElementById('pmj-contact-form') as HTMLFormElement | null;
+const submitBtn = document.getElementById('pmj-submit-btn') as HTMLButtonElement | null;
+const btnLabel  = document.getElementById('pmj-btn-label');
+const btnIcon   = document.getElementById('pmj-btn-icon');
+const btnSpinner = document.getElementById('pmj-btn-spinner');
+
+if (fullForm && submitBtn) {
+  fullForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!fullForm.checkValidity()) {
+      fullForm.reportValidity();
+      return;
+    }
+
+    // Estado cargando
+    submitBtn.disabled = true;
+    if (btnLabel)   btnLabel.textContent = 'Enviando…';
+    if (btnIcon)    btnIcon.classList.add('hidden');
+    if (btnSpinner) btnSpinner.classList.remove('hidden');
+
+    const formData = new FormData(fullForm);
+
+    try {
+      const res = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        body: formData,
+      });
+      const data = await res.json();
+
+      if (data.success) {
+        fullForm.reset();
+        clearFile();
+        showToast('pmj-toast');
+      } else {
+        alert('Hubo un problema al enviar. Por favor intente nuevamente.');
+      }
+    } catch {
+      alert('Error de conexión. Por favor intente más tarde.');
+    } finally {
+      submitBtn.disabled = false;
+      if (btnLabel)   btnLabel.textContent = 'Enviar Mensaje';
+      if (btnIcon)    btnIcon.classList.remove('hidden');
+      if (btnSpinner) btnSpinner.classList.add('hidden');
+    }
+  });
+}
+
+// ─── Submit form COMPACT ──────────────────────────────────────────
+const compactForm   = document.getElementById('pmj-contact-form-compact') as HTMLFormElement | null;
+const submitBtnC    = document.getElementById('pmj-submit-btn-compact') as HTMLButtonElement | null;
+const btnLabelC     = document.getElementById('pmj-btn-label-compact');
+const btnSpinnerC   = document.getElementById('pmj-btn-spinner-compact');
+
+if (compactForm && submitBtnC) {
+  compactForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!compactForm.checkValidity()) {
+      compactForm.reportValidity();
+      return;
+    }
+
+    submitBtnC.disabled = true;
+    if (btnLabelC)   btnLabelC.textContent = 'Enviando…';
+    if (btnSpinnerC) btnSpinnerC.classList.remove('hidden');
+
+    const formData = new FormData(compactForm);
+
+    try {
+      const res = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        body: formData,
+      });
+      const data = await res.json();
+
+      if (data.success) {
+        compactForm.reset();
+        showToast('pmj-toast-compact');
+      } else {
+        alert('Hubo un problema al enviar. Por favor intente nuevamente.');
+      }
+    } catch {
+      alert('Error de conexión. Por favor intente más tarde.');
+    } finally {
+      submitBtnC.disabled = false;
+      if (btnLabelC)   btnLabelC.textContent = 'Enviar solicitud';
+      if (btnSpinnerC) btnSpinnerC.classList.add('hidden');
+    }
+  });
+}
+</script>

@@ -140,65 +140,45 @@ function formatDate(date: Date) {
       </div>
     </section>
 
-    <!-- Newsletter Section -->
-    <section class="px-6 sm:px-10 lg:px-20 py-16 sm:py-24 bg-surface">
-      <div class="max-w-4xl mx-auto bg-primary rounded-2xl p-8 sm:p-16 text-center relative overflow-hidden signature-gradient anim-scale-in">
-        <div class="absolute top-0 right-0 w-64 h-64 bg-white/5 rounded-full -mr-32 -mt-32"></div>
-        <div class="absolute bottom-0 left-0 w-48 h-48 bg-white/5 rounded-full -ml-24 -mb-24"></div>
-        <h2 class="font-headline text-2xl sm:text-3xl font-bold text-white mb-4 sm:mb-6 relative">
-          Suscribite a nuestro boletín
-        </h2>
-        <p class="text-on-primary-container mb-6 sm:mb-10 max-w-lg mx-auto relative text-sm sm:text-base">
-          Recibí mensualmente consejos de gestión, actualizaciones legales y las mejores prácticas para tu comunidad directamente en tu bandeja de entrada.
-        </p>
-        <form class="flex flex-col sm:flex-row gap-4 max-w-md mx-auto relative">
-          <input
-            class="flex-grow bg-white/10 border-b border-white/30 text-white placeholder:text-white/50 px-4 py-3 focus:outline-none focus:border-white transition-colors"
-            placeholder="Tu correo electrónico"
-            type="email"
-          />
-          <button class="bg-white text-primary px-8 py-3 rounded-md font-bold hover:bg-primary-fixed transition-colors whitespace-nowrap">
-            Unirme ahora
-          </button>
-        </form>
-      </div>
-    </section>
-
   </main>
   <Footer />
 </BaseLayout>
 
 <script>
-  // Client-side category filtering
-  const filterBtns = document.querySelectorAll<HTMLButtonElement>('.filter-btn');
-  const cards = document.querySelectorAll<HTMLElement>('.article-card');
-  const emptyState = document.getElementById('empty-state');
+  function initCategoryFilter() {
+    const filterBtns = document.querySelectorAll<HTMLButtonElement>('.filter-btn');
+    const cards = document.querySelectorAll<HTMLElement>('.article-card');
+    const emptyState = document.getElementById('empty-state');
 
-  filterBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const selected = btn.dataset.category ?? 'Todos';
+    filterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const selected = btn.dataset.category ?? 'Todos';
 
-      // Update active button styles
-      filterBtns.forEach((b) => {
-        b.classList.remove('bg-primary', 'text-on-primary', 'active');
-        b.classList.add('bg-surface-container-lowest', 'text-on-surface-variant');
+        // Update active button styles
+        filterBtns.forEach((b) => {
+          b.classList.remove('bg-primary', 'text-on-primary', 'active');
+          b.classList.add('bg-surface-container-lowest', 'text-on-surface-variant');
+        });
+        btn.classList.add('bg-primary', 'text-on-primary', 'active');
+        btn.classList.remove('bg-surface-container-lowest', 'text-on-surface-variant');
+
+        // Show/hide cards
+        let visible = 0;
+        cards.forEach((card) => {
+          const cat = card.dataset.category ?? '';
+          const show = selected === 'Todos' || cat === selected;
+          card.style.display = show ? '' : 'none';
+          if (show) visible++;
+        });
+
+        // Empty state
+        if (emptyState) {
+          emptyState.classList.toggle('hidden', visible > 0);
+        }
       });
-      btn.classList.add('bg-primary', 'text-on-primary', 'active');
-      btn.classList.remove('bg-surface-container-lowest', 'text-on-surface-variant');
-
-      // Show/hide cards
-      let visible = 0;
-      cards.forEach((card) => {
-        const cat = card.dataset.category ?? '';
-        const show = selected === 'Todos' || cat === selected;
-        card.style.display = show ? '' : 'none';
-        if (show) visible++;
-      });
-
-      // Empty state
-      if (emptyState) {
-        emptyState.classList.toggle('hidden', visible > 0);
-      }
     });
-  });
+  }
+
+  // Ejecutar en carga inicial y tras navegación SPA (View Transitions)
+  document.addEventListener('astro:page-load', initCategoryFilter);
 </script>
